@@ -21,8 +21,10 @@ export function fileIcon(name: string, onLight: boolean): string {
   return icon ?? "file";
 }
 
-export function folderIcon(name: string, open: boolean, onLight: boolean): string {
-  const key = name.toLowerCase();
-  const icon = (onLight ? overrides.folders.get(key) : undefined) ?? dark.folders.get(key) ?? "folder";
+/** Sites join folders with a single child, and some of those paths have their own icon: ".github/workflows". */
+export function folderIcon(path: string, open: boolean, onLight: boolean): string {
+  const find = (key: string) => (onLight ? overrides.folders.get(key) : undefined) ?? dark.folders.get(key);
+  const key = path.toLowerCase();
+  const icon = find(key) ?? find(key.slice(key.lastIndexOf("/") + 1)) ?? "folder";
   return open ? icon.replace(/(_light)?$/, "-open$1") : icon;
 }

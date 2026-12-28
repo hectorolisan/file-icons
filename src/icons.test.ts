@@ -14,6 +14,11 @@ it("ignores case", () => {
   expect(folderIcon("SRC", false, false)).toBe("folder-src");
 });
 
+it("matches joined folders by their path, then by the last one", () => {
+  expect(folderIcon(".github/workflows", false, false)).toBe("folder-gh-workflows");
+  expect(folderIcon("packages/core/src", true, false)).toBe("folder-src-open");
+});
+
 it("falls back to the generic icon", () => {
   for (const name of ["unknown", "a.unknown", "constructor", "a.constructor", ""])
     expect(fileIcon(name, false)).toBe("file");

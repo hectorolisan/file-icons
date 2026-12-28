@@ -17,8 +17,7 @@ export function render(id: SiteId, settings: Settings): void {
   const onLight = isLight();
 
   for (const anchor of settings[id] ? document.querySelectorAll(site.anchor) : []) {
-    // GitHub joins folders with a single child: "src/main/java"
-    const name = site.name(anchor)?.trim().split("/").pop();
+    const name = site.name(anchor)?.trim();
     const folder = anchor.matches(site.folder);
     if (!name || name === ".." || (folder && !settings.folders)) continue;
 
