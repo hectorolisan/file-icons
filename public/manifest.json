@@ -15,6 +15,20 @@
     "default_popup": "index.html",
     "default_title": "File Icons"
   },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*", "https://gitlab.com/*", "https://bitbucket.org/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["files/*.svg"],
+      "matches": ["https://github.com/*", "https://gitlab.com/*", "https://bitbucket.org/*"]
+    }
+  ],
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'"
   }
