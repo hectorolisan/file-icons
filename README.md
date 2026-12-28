@@ -10,6 +10,8 @@ Minimal Chrome and Brave extension that gives every file and folder its own icon
 - **Vitest** — unit tests; **Oxlint** + **Prettier** — linting and formatting.
 - **pnpm** — package manager.
 
+![cover](./public/cover.webp)
+
 ## Usage
 
 Open any repository on `github.com`, `gitlab.com` or `bitbucket.org`. The icons appear in:
@@ -50,6 +52,7 @@ Click the icon of the extension to change the settings. They apply at once, with
 │   └── release.yml         # Zip + GitHub release on v* tags
 ├── public/
 │   ├── content.css         # Size of the icons, hides the original ones
+│   ├── cover.webp
 │   ├── icons/              # Extension icons (PNG only)
 │   └── manifest.json       # Extension manifest, holds the version
 ├── src/
