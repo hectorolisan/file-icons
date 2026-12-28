@@ -13,7 +13,28 @@
       <h1 class="text-base">File Icons</h1>
     </header>
 
-    <main></main>
+    <main>
+      <form id="settings" class="flex flex-col gap-2">
+        <fieldset class="card">
+          <legend class="sr-only">Sitios</legend>
+          <label class="setting"
+            ><span>GitHub</span><input type="checkbox" role="switch" name="github" class="switch" /></label
+          ><label class="setting"
+            ><span>GitLab</span><input type="checkbox" role="switch" name="gitlab" class="switch" /></label
+          ><label class="setting"
+            ><span>Bitbucket</span><input type="checkbox" role="switch" name="bitbucket" class="switch"
+          /></label>
+        </fieldset>
+        <fieldset class="card">
+          <legend class="sr-only">Aspecto</legend>
+          <label class="setting"
+            ><span>Iconos de carpetas</span><input type="checkbox" role="switch" name="folders" class="switch" /></label
+          ><label class="setting"
+            ><span>Modo monocromo</span><input type="checkbox" role="switch" name="mono" class="switch"
+          /></label>
+        </fieldset>
+      </form>
+    </main>
 
     <footer
       class="flex flex-wrap items-center justify-center gap-1.5 border-t pt-2 font-mono text-[10px] text-muted-foreground"

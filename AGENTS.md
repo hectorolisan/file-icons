@@ -27,6 +27,23 @@ Release: bump `version` in `public/manifest.json` (its only home, `package.json`
 
 ## Architecture
 
+`content.ts` runs on the three sites and calls `render()` (`render.ts`) on every change of the page, once per frame at
+most. `render()` finds the rows with the selectors of `sites.ts`, asks `icons.ts` for the icon and puts an `<img>` right
+before the original one. The popup only writes to `chrome.storage.sync`; the content script listens to it.
+
+- **`render()` must change nothing when it is up to date**: its own changes trigger the observer, so anything else is an
+  endless loop. A test covers it.
+- **Never remove or edit the original icon**: React and Vue still manage it. `public/content.css` hides the `svg` that
+  follows our `<img>`, so removing ours restores the page.
+- **`sites.ts` is what breaks when a site changes its markup.** Avoid generated class names (`css-1ax5apw`). The fixtures
+  in `render.test.ts` are trimmed copies of the real pages: update both, then check the real sites by hand.
+- **Bitbucket pull requests**: the icon of a file is its status (added, modified…), so ours goes next to it.
+- **Page data is untrusted**: names are only used as keys of a `Map`, never as part of a URL or as HTML.
+- **Two builds**: content scripts cannot use imports, so `vite build --mode content` packs that one in a single file.
+- **Icon data** comes from `material-icon-theme`. `vite.config.ts` copies its SVGs to `dist/files` with their license, and
+  only the used parts of its JSON get into the bundle. To update the icons, update the package.
+- **Light themes** are detected by the text color of the page: each site has its own theme switch.
+- **Permissions**: `src/manifest.test.ts` enforces the list of permissions and sites.
 - **CSP**: `public/manifest.json` only allows the extension's own files on its pages. No inline scripts or styles, no
   `data:` URLs (hence `assetsInlineLimit: 0`) and no network.
 - **Body font**: Chrome injects its own unlayered `body` font on extension pages, so ours is set outside `@layer`.

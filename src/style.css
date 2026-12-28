@@ -60,3 +60,34 @@
 body {
   @apply font-sans;
 }
+
+@utility card {
+  @apply divide-y overflow-hidden rounded-xl border bg-card shadow-xs;
+}
+
+@utility setting {
+  @apply flex cursor-pointer items-center justify-between px-3 py-2 text-xs font-medium transition-colors hover:bg-muted;
+}
+
+@utility switch {
+  @apply h-5 w-9 cursor-pointer appearance-none rounded-full bg-muted-foreground/40 p-0.5 transition-colors;
+
+  &::before {
+    @apply block size-4 rounded-full bg-white shadow-xs transition-transform content-[""];
+  }
+  &:checked {
+    @apply bg-primary;
+  }
+  &:checked::before {
+    @apply translate-x-4;
+  }
+  @media (prefers-color-scheme: dark) {
+    /* primary is too dark against the card */
+    &:checked {
+      @apply bg-foreground;
+    }
+    &:checked::before {
+      @apply bg-background;
+    }
+  }
+}

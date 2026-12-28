@@ -10,6 +10,37 @@ Minimal Chrome and Brave extension that gives every file and folder its own icon
 - **Vitest** — unit tests; **Oxlint** + **Prettier** — linting and formatting.
 - **pnpm** — package manager.
 
+## Usage
+
+Open any repository on `github.com`, `gitlab.com` or `bitbucket.org`. The icons appear in:
+
+| Site      | File list | Sidebar tree | Pull / merge request tree |
+| :-------- | :-------- | :----------- | :------------------------ |
+| GitHub    | Yes       | Yes          | Yes                       |
+| GitLab    | Yes       | Yes          | Yes                       |
+| Bitbucket | Yes       | —            | Yes                       |
+
+Click the icon of the extension to change the settings. They apply at once, without reloading the page:
+
+- **GitHub**, **GitLab**, **Bitbucket** — turn the icons on or off on each site.
+- **Iconos de carpetas** — use an icon for each folder name or keep the original ones.
+- **Modo monocromo** — show every icon in gray.
+
+> Tested signed out on Windows 11 with Chrome. Self-hosted instances are not supported.
+
+### Permissions
+
+| Permission                                  | Why                               |
+| :------------------------------------------ | :-------------------------------- |
+| `github.com`, `gitlab.com`, `bitbucket.org` | Add the icons to their file lists |
+| `storage`                                   | Remember the settings             |
+
+## Installation
+
+1. Download `file-icons-vX.Y.Z.zip` from the [latest release](https://github.com/hectorolisan/file-icons/releases/latest) and unzip it.
+2. Open `chrome://extensions` (or `brave://extensions`) and enable **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
+
 ## Project Structure
 
 ```
@@ -18,10 +49,17 @@ Minimal Chrome and Brave extension that gives every file and folder its own icon
 │   ├── ci.yml              # Lint, format, test and build
 │   └── release.yml         # Zip + GitHub release on v* tags
 ├── public/
+│   ├── content.css         # Size of the icons, hides the original ones
 │   ├── icons/              # Extension icons (PNG only)
 │   └── manifest.json       # Extension manifest, holds the version
 ├── src/
-│   ├── main.ts             # Entry: fonts and styles
+│   ├── content.ts          # Entry: keeps the icons up to date on the page
+│   ├── icons.ts            # File or folder name to icon
+│   ├── main.ts             # Entry: fonts, styles and popup
+│   ├── popup.ts            # Reads and saves the settings
+│   ├── render.ts           # Adds, updates and removes the icons
+│   ├── settings.ts         # Settings and their defaults
+│   ├── sites.ts            # Where the files are on each site
 │   └── style.css           # Tailwind + design tokens
 ├── index.html              # Popup markup and credits
 ├── AGENTS.md

@@ -1,0 +1,22 @@
+img.file-icons-extension {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  max-width: none;
+  vertical-align: text-bottom;
+}
+
+/* the original icon stays in the page: its framework still manages it */
+img.file-icons-extension + svg {
+  display: none !important;
+}
+
+img.file-icons-extension.mono {
+  filter: grayscale(1);
+}
+
+/* the status of a changed file sits next to its icon */
+a[href^="#chg-"] > img.file-icons-extension {
+  margin-inline: 4px;
+}
